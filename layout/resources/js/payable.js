@@ -436,6 +436,13 @@ function handleReject() {
 
 // Function to handle approve/reject actions
 function handleApproveReject(id, type, action, reason = null) {
+    // Add a confirmation for the approve action
+    if (action === 'approve') {
+        if (!confirm('Are you sure you want to approve this request?')) {
+            return; // Exit the function if the user cancels
+        }
+    }
+
     const formData = new FormData();
     formData.append('payable_id', id);
     formData.append('type', type);
@@ -464,7 +471,7 @@ function handleApproveReject(id, type, action, reason = null) {
         const ticketMessage = document.getElementById('ticketMessage');
 
         if (data.status === 'success') {
-            const message = action === 'approve' ? '✅ Approved success thank you!' : '❌ Rejected successfully';
+            const message = action === 'approve' ? '✅ Approved successfully!' : '❌ Rejected successfully';
             ticketModalTitle.textContent = 'Ticket Generated';
             ticketEntry.textContent = data.ticket_entry;
             ticketMessage.textContent = message;

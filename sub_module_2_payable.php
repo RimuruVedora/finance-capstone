@@ -31,7 +31,7 @@
 </style>
 <body>
 
-<?php include 'layout/sidebar.php'; ?>
+<?php include 'layout/ap_sidebar.php'; ?>
 <script src="layout/resources/js/sidebar.js"></script>
 
 <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 transition-slow mx-auto w-full max-w-6xl">

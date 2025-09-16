@@ -65,10 +65,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             throw new Exception('No records were updated.');
         }
 
-        // 2. Generate a unique ticket entry
+        // 2. Update the date_time if the action is 'approve'
+        if ($action === 'approve') {
+            $update_date_time_sql = "UPDATE `$table` SET `date_time` = CURRENT_TIMESTAMP() WHERE `$id_column` = ?";
+            $stmt_date_time = $conn->prepare($update_date_time_sql);
+            $stmt_date_time->bind_param('i', $payable_id);
+            $stmt_date_time->execute();
+
+            if ($stmt_date_time->affected_rows === 0) {
+                throw new Exception('Failed to update date_time.');
+            }
+            $stmt_date_time->close();
+        }
+
+        // 3. Generate a unique ticket entry
         $ticket_entry = uniqid('TICKET-');
         
-        // 3. Insert into ticket_payable
+        // 4. Insert into ticket_payable
         $insert_sql = "INSERT INTO `ticket_payable` (`payable_ID`, `Vendor_ID`, `Employee_ID`, `ticket_Entry`, `status`, `REASON`) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt_insert = $conn->prepare($insert_sql);
         
@@ -257,6 +270,7 @@ try {
         $conn->close();
     }
 }
+
 
 // Send the JSON response back to the client
 echo json_encode($response);

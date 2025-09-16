@@ -58,31 +58,18 @@
               <div class="p-1.5 rounded-lg bg-blue-800/30 group-hover:bg-blue-700/50 transition-colors">
                 <i data-lucide="users" class="w-5 h-5 text-[#F7B32B] group-hover:text-white"></i>
               </div>
-              <span class="ml-3 sidebar-text ">AP & AR</span>
+              <span class="ml-3 sidebar-text ">Account Receivable</span>
             </div>
             <i class="w-4 h-4 text-blue-200 transform transition-transform duration-200 peer-checked:rotate-90 dropdown-icon" data-lucide="chevron-down"></i>
           </div>
           <div class="collapse-content pl-14 pr-4 py-1 space-y-1">
-          <a href="sub_module_2_payable.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
+          <a href="sub_module_2_Account_Receivables.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
               <span class="flex items-center gap-2">
                 <i data-lucide="star" class="w-4 h-4 text-[#F7B32B]"></i>
-               Account Payable
+               Receivable table
               </span>
             </a>
 
-            <a href="sub_module_2_Account_Receivables.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="heart" class="w-4 h-4 text-[#F7B32B]"></i>
-              Account Receivable
-              </span>
-            </a>
-
-            <a href="sub_module_1_collections_all.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="bed" class="w-4 h-4 text-[#F7B32B]"></i>
-              Payment Collection
-              </span>
-            </a>
           </div>
         </div>
         <div class="collapse group">
