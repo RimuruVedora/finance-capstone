@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Budget Monitoring</title>
+  <link rel="stylesheet" href="layout/resources/css/sidebar.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
   <style>
     body {
         font-family: 'Inter', sans-serif;
@@ -43,6 +53,7 @@
     <section class="p-5">
          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
     <div class="p-5 text-white rounded-lg shadow-md bg-blue-400">
+        <i class='bx  bx-credit-card-alt'  ></i> 
       <h4 id="utilization-percentage"  class="text-xl font-medium">Budget Utilization</h4>
     </div>
     <div class="p-5 text-white rounded-lg shadow-md bg-green-500">
@@ -85,6 +96,219 @@
                 </table>
             </div>
         </div>
+        
+        <div class="container mx-auto">
+        <br>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Planned vs Actual Expenses</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Spending by Departments</h2>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script >
+// Data for the charts
+const expensesData = [
+    { month: 'Jan', amount: 350, category: 'Food' },
+    { month: 'Feb', amount: 420, category: 'Rent' },
+    { month: 'Mar', amount: 380, category: 'Utilities' },
+    { month: 'Apr', amount: 500, category: 'Food' },
+    { month: 'May', amount: 450, category: 'Entertainment' },
+    { month: 'Jun', amount: 600, category: 'Rent' },
+    { month: 'Jul', amount: 480, category: 'Food' },
+    { month: 'Aug', amount: 550, category: 'Shopping' },
+    { month: 'Sep', amount: 520, category: 'Utilities' },
+    { month: 'Oct', amount: 490, category: 'Food' },
+    { month: 'Nov', amount: 650, category: 'Rent' },
+    { month: 'Dec', amount: 700, category: 'Entertainment' }
+];
+
+const departmentSpendingData = {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    datasets: [
+        {
+            label: 'HR - Planned ($)',
+            data: [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500],
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+        {
+            label: 'HR - Actual ($)',
+            data: [1450, 1520, 1480, 1600, 1550, 1580, 1510, 1590, 1620, 1550, 1650, 1700],
+            borderColor: 'rgb(54, 162, 235)',
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+        {
+            label: 'LOGISTIC - Planned ($)',
+            data: [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000],
+            borderColor: 'rgb(255, 159, 64)',
+            backgroundColor: 'rgba(255, 159, 64, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+        {
+            label: 'LOGISTIC - Actual ($)',
+            data: [1900, 2050, 1950, 2100, 2000, 2150, 2080, 2120, 2050, 2100, 2180, 2250],
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+        {
+            label: 'CORE TRANSACTION - Planned ($)',
+            data: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000],
+            borderColor: 'rgb(153, 102, 255)',
+            backgroundColor: 'rgba(153, 102, 255, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+        {
+            label: 'CORE TRANSACTION - Actual ($)',
+            data: [950, 1020, 980, 1050, 1000, 1080, 1020, 1090, 1050, 1100, 1150, 1200],
+            borderColor: 'rgb(255, 205, 86)',
+            backgroundColor: 'rgba(255, 205, 86, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        },
+    ]
+};
+
+// --- Line Chart Logic (Combined Data) ---
+const labels = departmentSpendingData.labels;
+const totalPlannedData = Array(labels.length).fill(0);
+const totalActualData = Array(labels.length).fill(0);
+
+departmentSpendingData.datasets.forEach(dataset => {
+    dataset.data.forEach((value, index) => {
+        if (dataset.label.includes('Planned')) {
+            totalPlannedData[index] += value;
+        } else if (dataset.label.includes('Actual')) {
+            totalActualData[index] += value;
+        }
+    });
+});
+
+const lineCtx = document.getElementById('lineChart').getContext('2d');
+new Chart(lineCtx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Total Planned Spending ($)',
+            data: totalPlannedData,
+            borderColor: 'rgb(255, 99, 132)',
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        }, {
+            label: 'Total Actual Spending ($)',
+            data: totalActualData,
+            borderColor: 'rgb(54, 162, 235)',
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top',
+            },
+            title: {
+                display: true,
+                text: 'Total Planned vs. Actual Spending'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'Amount ($)'
+                }
+            },
+            x: {
+                title: {
+                    display: true,
+                    text: 'Month'
+                }
+            }
+        }
+    }
+});
+
+// --- Pie Chart Logic ---
+const categories = {};
+expensesData.forEach(item => {
+    categories[item.category] = (categories[item.category] || 0) + item.amount;
+});
+
+const categoryLabels = Object.keys(categories);
+const categoryData = Object.values(categories);
+
+const pieCtx = document.getElementById('pieChart').getContext('2d');
+new Chart(pieCtx, {
+    type: 'pie',
+    data: {
+        labels: categoryLabels,
+        datasets: [{
+            label: 'Spending by Category',
+            data: categoryData,
+            backgroundColor: [
+                'rgb(255, 99, 132)',  // Red
+                'rgb(54, 162, 235)',  // Blue
+                'rgb(255, 205, 86)',  // Yellow
+                'rgb(75, 192, 192)',  // Green
+                'rgb(153, 102, 255)', // Purple
+                'rgb(255, 159, 64)',  // Orange
+            ],
+            hoverOffset: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(tooltipItem) {
+                        const total = categoryData.reduce((acc, current) => acc + current, 0);
+                        const value = tooltipItem.raw;
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${tooltipItem.label}: $${value} (${percentage}%)`;
+                    }
+                }
+            },
+            title: {
+                display: false
+            }
+        }
+    }
+});
+
+;</script>
     </section>
 
     <div id="detailsModal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center modal-backdrop-custom">
@@ -100,227 +324,10 @@
             </div>
         </div>
     </div>
+
 </main>
 
-<script>
-    // URL for the backend API
-    const API_URL = 'php/sub_module_3_monitoring_backend.php';
-
-    document.addEventListener('DOMContentLoaded', () => {
-        fetchBudgets();
-        fetchDashboardMetrics();
-        document.getElementById('searchInput').addEventListener('keyup', filterTable);
-    });
-
-    // Fetches dashboard metrics from the backend
-    async function fetchDashboardMetrics() {
-        try {
-            const response = await fetch(`${API_URL}?action=get_dashboard_metrics`);
-            const result = await response.json();
-
-            if (result.success) {
-                const data = result.data;
-                document.getElementById('utilization-percentage').textContent = `${(data.utilization_percentage * 100).toFixed(0)}% Utilized`;
-                document.getElementById('spending-status').textContent = data.over_under_spending > 0 ? `Over by ₱${formatAmount(Math.abs(data.over_under_spending))}` : `Under by ₱${formatAmount(Math.abs(data.over_under_spending))}`;
-                document.getElementById('alerts-count').textContent = `${data.alerts_count} Departments Near Limit`;
-            } else {
-                console.error('Error fetching dashboard metrics:', result.error);
-            }
-        } catch (error) {
-            console.error('Fetch error:', error);
-        }
-    }
-
-    // Fetches budget data from the backend
-    async function fetchBudgets() {
-        const tableBody = document.getElementById('budgetTableBody');
-        tableBody.innerHTML = '<tr id="loadingRow"><td colspan="8" class="text-center py-4 text-gray-500">Loading budgets...</td></tr>';
-
-        try {
-            const response = await fetch(`${API_URL}?action=get_department_budgets`);
-            const result = await response.json();
-            
-            if (result.success) {
-                renderBudgets(result.data);
-            } else {
-                tableBody.innerHTML = `<tr class="text-center text-red-500"><td colspan="8" class="py-4">Error: ${result.error}</td></tr>`;
-            }
-        } catch (error) {
-            tableBody.innerHTML = `<tr class="text-center text-red-500"><td colspan="8" class="py-4">Error fetching data. Please check the network.</td></tr>`;
-            console.error('Fetch error:', error);
-        }
-    }
-
-    // Renders the budget data into the table
-    function renderBudgets(budgets) {
-        const tableBody = document.getElementById('budgetTableBody');
-        tableBody.innerHTML = ''; // Clear loading row
-
-        if (budgets.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-gray-500">No budget data available.</td></tr>`;
-            return;
-        }
-
-        budgets.forEach(budget => {
-            const status = getStatus(budget.allocated_amount, budget.spent_amount);
-            const statusClass = getStatusClass(status);
-            const row = document.createElement('tr');
-            row.className = 'hover:bg-gray-50 transition-colors duration-150';
-            row.innerHTML = `
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${budget.department}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${budget.fiscal_year}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₱${formatAmount(budget.allocated_amount)}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₱${formatAmount(budget.spent_amount)}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold ${getRemainingColor(budget.remaining_amount)}">
-                    ₱${formatAmount(budget.remaining_amount)}
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm">
-                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
-                        ${status}
-                    </span>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${budget.date_time}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <button onclick="showDetails(${budget.department_budget_id})" class="text-blue-600 hover:text-blue-900 transition-colors">Details</button>
-                </td>
-            `;
-            tableBody.appendChild(row);
-        });
-    }
-
-    // Filters the table based on search input
-    function filterTable() {
-        const input = document.getElementById('searchInput');
-        const filter = input.value.toUpperCase();
-        const tableBody = document.getElementById('budgetTableBody');
-        const rows = tableBody.getElementsByTagName('tr');
-
-        for (let i = 0; i < rows.length; i++) {
-            const departmentCell = rows[i].getElementsByTagName('td')[0];
-            const yearCell = rows[i].getElementsByTagName('td')[1];
-            if (departmentCell || yearCell) {
-                const departmentText = departmentCell.textContent || departmentCell.innerText;
-                const yearText = yearCell.textContent || yearCell.innerText;
-                if (departmentText.toUpperCase().indexOf(filter) > -1 || yearText.toUpperCase().indexOf(filter) > -1) {
-                    rows[i].style.display = "";
-                } else {
-                    rows[i].style.display = "none";
-                }
-            }
-        }
-    }
-    
-    // Shows the budget details modal
-    async function showDetails(id) {
-        const modal = document.getElementById('detailsModal');
-        const modalContent = document.getElementById('modalContent');
-        // Set the budget ID as a data attribute on the modal for easy access
-        modal.setAttribute('data-budget-id', id);
-        modalContent.innerHTML = '<div class="text-center py-4 text-gray-500">Loading details...</div>';
-
-        try {
-            const response = await fetch(`${API_URL}?action=get_budget_details&id=${id}`);
-            const result = await response.json();
-
-            if (result.success) {
-                const data = result.data;
-                const remaining = data.allocated_amount - data.spent_amount;
-                
-                modalContent.innerHTML = `
-                    <p><strong>Department:</strong> <span id="modalDepartment">${data.department}</span></p>
-                    <p><strong>Fiscal Year:</strong> <span id="modalFiscalYear">${data.fiscal_year}</span></p>
-                    <p><strong>Justification:</strong> <span id="modalJustification">${data.justification}</span></p>
-                    <p><strong>Allocated:</strong> ₱<span id="modalAllocatedAmount">${formatAmount(data.allocated_amount)}</span></p>
-                    <p><strong>Spent:</strong> ₱<span id="modalSpentAmount">${formatAmount(data.spent_amount)}</span></p>
-                    <p><strong>Remaining:</strong> ₱<span id="modalRemainingAmount" class="${getRemainingColor(remaining)}">${formatAmount(remaining)}</span></p>
-                `;
-            } else {
-                modalContent.innerHTML = `<div class="text-center py-4 text-red-500">${result.error}</div>`;
-            }
-        } catch (error) {
-            modalContent.innerHTML = `<div class="text-center py-4 text-red-500">Error fetching details.</div>`;
-            console.error('Details fetch error:', error);
-        }
-
-        modal.classList.remove('hidden');
-    }
-
-    // Closes a modal
-    function closeModal(modalId) {
-        document.getElementById(modalId).classList.add('hidden');
-    }
-
-    // Helper function to determine budget status
-    function getStatus(allocated, spent) {
-        const utilization = (spent / allocated) * 100;
-        if (utilization >= 100) {
-            return 'Overused';
-        } else if (utilization >= 90) {
-            return 'Caution';
-        } else {
-            return 'Healthy';
-        }
-    }
-
-    // Helper function to get status class for styling
-    function getStatusClass(status) {
-        switch (status) {
-            case 'Healthy':
-                return 'bg-green-100 text-green-800';
-            case 'Caution':
-                return 'bg-yellow-100 text-yellow-800';
-            case 'Overused':
-                return 'bg-red-100 text-red-800';
-            default:
-                return 'bg-gray-100 text-gray-800';
-        }
-    }
-    // Helper function to format amount with commas
-    function formatAmount(amount) {
-        return parseFloat(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-    }
-
-    // Helper function to get color based on remaining amount
-    function getRemainingColor(amount) {
-        return amount < 0 ? 'text-red-500' : 'text-green-600';
-    }
-
-    // New function to handle report generation
-    async function generateReport() {
-        const modal = document.getElementById('detailsModal');
-        const departmentBudgetId = modal.getAttribute('data-budget-id');
-
-        if (!departmentBudgetId) {
-            alert("Error: Budget ID not found.");
-            return;
-        }
-
-        if (!confirm("Are you sure you want to generate a report for this budget?")) {
-            return;
-        }
-
-        try {
-            const response = await fetch(`${API_URL}?action=generate_report`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: `id=${departmentBudgetId}`
-            });
-            const result = await response.json();
-
-            if (result.success) {
-                alert(`Report generated successfully! Ticket ID: ${result.data.report_ticket}`);
-                closeModal('detailsModal');
-            } else {
-                alert(`Failed to generate report: ${result.error}`);
-            }
-        } catch (error) {
-            console.error('Report generation error:', error);
-            alert('An error occurred while generating the report.');
-        }
-    }
-</script>
+<script src="layout/resources/js/sub_module_3_budget_monitoring.js"></script>
 
 </body>
 </html>
