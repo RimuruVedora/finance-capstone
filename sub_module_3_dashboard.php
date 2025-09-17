@@ -20,47 +20,31 @@
     <h1 class="text-2xl font-bold bg-white bg-clip-text text-[#191970]">Dashboard</h1>
   </div>
   <section class="p-5">
-   
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="dashboard-card">
-            <h2 class="text-xl font-semibold text-gray-700">Total Revenue</h2>
-            <p id="totalRevenueValue" class="text-3xl font-bold text-green-600 mt-2">$2,500,000</p>
-        </div>
-        <div class="dashboard-card">
-            <h2 class="text-xl font-semibold text-gray-700">Incoming Revenue</h2>
-            <p id="incomingRevenueValue" class="text-3xl font-bold text-yellow-600 mt-2">$750,000</p>
-        </div>
-        <div class="dashboard-card">
-            <h2 class="text-xl font-semibold text-gray-700">Total Departments</h2>
-            <p id="totalDepartmentsValue" class="text-3xl font-bold text-blue-600 mt-2">15</p>
-        </div>
-        <div class="dashboard-card">
-            <h2 class="text-xl font-semibold text-gray-700">Total Disbursement</h2>
-            <p id="totalDisbursementValue" class="text-3xl font-bold text-red-600 mt-2">$1,200,000</p>
-        </div>
-    </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="graph-container">
-            <h2 class="text-xl font-semibold text-gray-700 mb-4">Revenue Graph</h2>
-            <canvas id="totalRevenueChart"></canvas>
-        </div>
-        <div class="graph-container">
-            <h2 class="text-xl font-semibold text-gray-700 mb-4">Incoming Revenue Graph</h2>
-            <canvas id="incomingRevenueChart"></canvas>
-        </div>
-        <div class="graph-container">
-            <h2 class="text-xl font-semibold text-gray-700 mb-4">Departments Graph</h2>
-            <canvas id="totalDepartmentsChart"></canvas>
-        </div>
-        <div class="graph-container">
-            <h2 class="text-xl font-semibold text-gray-700 mb-4">Disbursement Graph</h2>
-            <canvas id="totalDisbursementChart"></canvas>
-        </div>
-    </div>
-    
+<div class="bg-white rounded-lg shadow-lg p-6">
+    <div class="text-sm font-semibold text-gray-500 mb-2">Total Revenue</div>
+    <div id="total-revenue" class="text-3xl font-bold text-gray-900">₱0</div>
+</div>
+
+<div class="bg-white rounded-lg shadow-lg p-6">
+    <div class="text-sm font-semibold text-gray-500 mb-2">Total Incoming Revenue</div>
+    <div id="incoming-revenue" class="text-3xl font-bold text-blue-600">₱0</div>
+</div>
+
+<div class="bg-white rounded-lg shadow-lg p-6">
+    <div class="text-sm font-semibold text-gray-500 mb-2">Total Disbursed</div>
+    <div id="total-disbursed" class="text-3xl font-bold text-red-600">₱0</div>
+</div>
+
+<div class="bg-white rounded-lg shadow-lg p-6">
+    <div class="text-sm font-semibold text-gray-500 mb-2">Total Departments</div>
+    <div id="total-departments" class="text-3xl font-bold text-green-600">0</div>
+</div>
+</div>
   </section>
 </main>
 <script src="layout/resources/js/sidebar.js"></script>
+<script src="layout/resources/js/Dashboard.js"></script>
 </body>
 </html>
