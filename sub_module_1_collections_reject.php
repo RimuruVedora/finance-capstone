@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<?php include 'layout/sidebar.php'; 
+<?php include 'layout/ar_sidebar.php'; 
  /* lagay or mention nyo to lagi sa mga 
 files nyo eto kasi yung sidebar same din 
  sa script since dapat magksama yan lagi 

@@ -44,7 +44,7 @@
             <div class="w-full max-w-4xl p-6 bg-white rounded-2xl shadow-xl border border-gray-200">
                 <div class="tab-buttons">
                     <button class="tab-button active" onclick="showTab('employee', this)">Employee</button>
-                    <button class="tab-button" onclick="showTab('vendor', this)">Vendor</button>
+                    <button class="tab-button" onclick="showTab('vendor', this)">Supplier</button>
                 </div>
 
                 <div id="employee-tab" class="tab-content active">

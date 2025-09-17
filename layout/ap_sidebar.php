@@ -49,12 +49,6 @@
                FOLLOW UP
               </span>
             </a>
-            <a href="sub_module_2_account_payable_analytics.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="bot" class="w-4 h-4 text-[#F7B32B]"></i>
-               Analytics
-              </span>
-            </a>
             
           </div>
         </div>
@@ -65,77 +59,29 @@
               <div class="p-1.5 rounded-lg bg-blue-800/30 group-hover:bg-blue-700/50 transition-colors">
                 <i data-lucide="users" class="w-5 h-5 text-[#F7B32B] group-hover:text-white"></i>
               </div>
-              <span class="ml-3 sidebar-text ">AP & AR</span>
+              <span class="ml-3 sidebar-text ">Disbursement</span>
             </div>
             <i class="w-4 h-4 text-blue-200 transform transition-transform duration-200 peer-checked:rotate-90 dropdown-icon" data-lucide="chevron-down"></i>
           </div>
           <div class="collapse-content pl-14 pr-4 py-1 space-y-1">
-          <a href="sub_module_2_payable.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
+          <a href="sub_module_4_disbursement_approval.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
               <span class="flex items-center gap-2">
                 <i data-lucide="star" class="w-4 h-4 text-[#F7B32B]"></i>
-               Account Payable
+              approval
               </span>
             </a>
 
-            <a href="sub_module_2_Account_Receivables.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
+            <a href="sub_module_4_disbursement_reports.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
               <span class="flex items-center gap-2">
                 <i data-lucide="heart" class="w-4 h-4 text-[#F7B32B]"></i>
-              Account Receivable
+             Recepients
               </span>
             </a>
 
-            <a href="sub_module_1_collections_all.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="bed" class="w-4 h-4 text-[#F7B32B]"></i>
-              Payment Collection
-              </span>
-            </a>
+           
           </div>
         </div>
-        <div class="collapse group">
-          <input type="checkbox" class="peer" />
-          <div class="collapse-title flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg transition-all peer-checked:bg-blue-600/50 text-white group">
-            <div class="flex items-center">
-              <div class="p-1.5 rounded-lg bg-blue-800/30 group-hover:bg-blue-700/50 transition-colors">
-                <i data-lucide="door-open" class="w-5 h-5 text-[#F7B32B] group-hover:text-white"></i>
-              </div>
-              <span class="ml-3 sidebar-text">Budget Management</span>
-            </div>
-            <i class="w-4 h-4 text-blue-200 transform transition-transform duration-200 peer-checked:rotate-90 dropdown-icon" data-lucide="chevron-down"></i>
-          </div>
-          <div class="collapse-content pl-14 pr-4 py-1 space-y-1">
-
-
-          <a href="sub_module_3_Budget_planning.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="bed" class="w-4 h-4 text-[#F7B32B]"></i>
-              budget planning
-              </span>
-            </a>
-
-          <a href="sub_module_3_Budget_Monitoring.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="key" class="w-4 h-4 text-[#F7B32B]"></i>
-              budget Monitoring
-              </span>
-            </a>
-
-            
-          <a href="sub_module_3_budget_report.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="key" class="w-4 h-4 text-[#F7B32B]"></i>
-              Reports
-              </span>
-
-              <a href="sub_module_3_Budget_Monitoring.php" class="block px-3 py-2 text-sm rounded-lg transition-all hover:bg-blue-600/30 text-blue-100 hover:text-white">
-              <span class="flex items-center gap-2">
-                <i data-lucide="key" class="w-4 h-4 text-[#F7B32B]"></i>
-              Adjustment
-              </span>
-            </a>
-    
-          </div>
-        </div>
+        
 
         <div class="px-4 py-2 mt-4">
           <span class="text-xs font-semibold uppercase tracking-wider text-blue-300 sidebar-text">Submodule</span>

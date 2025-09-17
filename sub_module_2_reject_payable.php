@@ -66,7 +66,7 @@
     <div class="tabs tabs-boxed mb-6 bg-white shadow-md">
       <a id="vendor-tab" class="tab tab-active">
         <i class='bx bxs-user-pin text-xl mr-2'></i>
-        Vendor
+        supplier
       </a>
       <a id="employee-tab" class="tab">
         <i class='bx bxs-user text-xl mr-2'></i>
